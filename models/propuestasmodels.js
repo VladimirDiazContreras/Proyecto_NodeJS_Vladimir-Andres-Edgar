@@ -56,7 +56,14 @@ async function pasarpropuestaProyecto(tituloPropuesta) {
     if (propuesta.estado !== 'aceptada') {
       console.log(`Error: La propuesta "${tituloPropuesta}" debe estar en estado 'aceptada' para ser convertida a proyecto.`);
       return { success: false, message: 'Estado de propuesta incorrecto.' };
+    
     }
+    
+    else (propuesta.estado !== 'no aceptada') {
+      console.log(` La propuesta "${tituloPropuesta}" debe estar en estado 'aceptada' para ser convertida a proyecto solo.`);
+    
+    };
+    
 
     // 3. Insertar la propuesta en la colección de proyectos.
     const nuevoProyecto = {
@@ -68,6 +75,8 @@ async function pasarpropuestaProyecto(tituloPropuesta) {
     };
     
     // Corregido: pasar el objeto 'nuevoProyecto' a insertOne
+
+  
     await proyectosCol.insertOne(nuevoProyecto);
 
     // 4. Eliminar la propuesta original de la colección de propuestas.
@@ -75,11 +84,14 @@ async function pasarpropuestaProyecto(tituloPropuesta) {
 
     console.log(`La propuesta "${tituloPropuesta}" ha sido convertida en proyecto exitosamente.`);
     return { success: true, message: 'Propuesta convertida a proyecto.' };
+    
   } catch (error) {
     console.error("Error al pasar la propuesta a proyecto:", error);
     return { success: false, message: 'Error interno del servidor.' };
   }
+
 }
+
 
 module.exports = {
   crearPropuesta,
@@ -88,4 +100,5 @@ module.exports = {
   eliminarPropuesta,
   pasarpropuestaProyecto
 };
-
+  
+ 
