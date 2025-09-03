@@ -55,9 +55,9 @@ async function listarClientes() {
 }
 async function buscarclientePorCredenciales() {
   try {
-    const clientes = await Cliente.buscarclientePorCredenciales();
+    const clientes = await Cliente.buscarclientePorCredenciales(nombre);
     console.log("\n📋 Lista de cliente:");
-    clientes.forEach(c => console.log(`- ${c.nombre}`));
+    console.log(`- ${nombre}`);
   } catch (err) {
     console.log("\n❌ Error al listar clientes:", err.message);
   }
