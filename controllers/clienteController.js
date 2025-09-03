@@ -44,10 +44,30 @@ async function eliminarCliente(nombre) {
     console.log("\n❌ Error al eliminar cliente:", err.message);
   }
 }
+async function listarClientes() {
+  try {
+    const clientes = await Cliente.listarClientes();
+    console.log("\n📋 Lista de clientes:");
+    clientes.forEach(c => console.log(`- ${c.nombre}`));
+  } catch (err) {
+    console.log("\n❌ Error al listar clientes:", err.message);
+  }
+}
+async function buscarclientePorCredenciales() {
+  try {
+    const clientes = await Cliente.buscarclientePorCredenciales();
+    console.log("\n📋 Lista de cliente:");
+    clientes.forEach(c => console.log(`- ${c.nombre}`));
+  } catch (err) {
+    console.log("\n❌ Error al listar clientes:", err.message);
+  }
+}
+
 
 module.exports = {
   crearCliente,
   listarClientes,
   actualizarCliente,
-  eliminarCliente
+  eliminarCliente,
+  buscarclientePorCredenciales
 };
